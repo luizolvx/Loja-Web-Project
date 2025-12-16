@@ -1,12 +1,11 @@
-// src/main/java/com/lojaroupa/model/LogisticaPedido.java
 package br.com.lojaroupa.model;
 
 import java.time.LocalDateTime;
 
 public class LogisticaPedido {
     private int idLogistica;
-    private int idPedido; // FK para Pedido
-    private String status; // Ex: "Processando", "Em Transporte", "Entregue"
+    private int idPedido;
+    private String status;
     private LocalDateTime dataAtualizacao;
     private String localizacaoAtual;
     private String transportadora;
@@ -25,7 +24,6 @@ public class LogisticaPedido {
         this.codigoRastreamento = codigoRastreamento;
     }
 
-    // Getters e Setters
     public int getIdLogistica() { return idLogistica; }
     public void setIdLogistica(int idLogistica) { this.idLogistica = idLogistica; }
     public int getIdPedido() { return idPedido; }

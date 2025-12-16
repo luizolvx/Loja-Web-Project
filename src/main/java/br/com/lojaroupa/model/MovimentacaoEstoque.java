@@ -1,15 +1,14 @@
-// src/main/java/com/lojaroupa/model/MovimentacaoEstoque.java
 package br.com.lojaroupa.model;
 
 import java.time.LocalDateTime;
 
 public class MovimentacaoEstoque {
     private int idMovimentacaoEstoque;
-    private int idProduto; // FK para Produto
+    private int idProduto;
     private LocalDateTime dataHora;
     private int quantidade;
-    private String tipo; // Ex: "ENTRADA", "SAIDA"
-    private String motivo; // Ex: "Venda", "Compra", "Ajuste"
+    private String tipo;
+    private String motivo;
 
     public MovimentacaoEstoque() {}
 
@@ -22,7 +21,6 @@ public class MovimentacaoEstoque {
         this.motivo = motivo;
     }
 
-    // Getters e Setters
     public int getIdMovimentacaoEstoque() { return idMovimentacaoEstoque; }
     public void setIdMovimentacaoEstoque(int idMovimentacaoEstoque) { this.idMovimentacaoEstoque = idMovimentacaoEstoque; }
     public int getIdProduto() { return idProduto; }

@@ -25,30 +25,29 @@ public class HomeProdutosServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
 		try {
-			// 1. Instancia o DAO (a camada de acesso ao banco)
+			//camada de acesso ao banco
 			ProdutoDAO dao = new ProdutoDAO();
 			
-			// 2. Busca a lista de produtos (usando o método listarTodos() do DAO)
+			//Busca a lista de produtos usando o método listarTodos
 			List<Produto> listaProdutos = dao.listarTodos();
 			
-			// 3. Coloca a lista na Requisição (para ser acessada pelo JSP)
+			// Coloca a lista na Requisição para ser acessada pelo JSP
 			// A variável no JSP será chamada ${listaProdutos}
 			request.setAttribute("listaProdutos", listaProdutos);
 			
-			// 4. Encaminha (forward) para a página JSP (a Vitrine/View)
+			//Encaminha usando forward para a página JSP
 			RequestDispatcher dispatcher = request.getRequestDispatcher("/home.jsp");
 			dispatcher.forward(request, response);
 
 		} catch (Exception e) {
 			System.err.println("❌ Erro ao carregar a página home: " + e.getMessage());
 			e.printStackTrace();
-			// Retorna um erro HTTP 500 para o navegador em caso de falha no servidor
+			// Retorna um erro para o navegador em caso de falha no servidor
 			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Não foi possível carregar os produtos.");
 		}
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// Geralmente o doGet é suficiente para exibir uma lista
 		doGet(request, response);
 	}
 }

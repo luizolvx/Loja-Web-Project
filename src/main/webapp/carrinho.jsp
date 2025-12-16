@@ -11,7 +11,6 @@
     <meta charset="UTF-8">
     <title>Meu Carrinho de Compras</title>
     <style>
-        /* Estilos CSS (mantidos do seu original) */
         body { font-family: Arial, sans-serif; background-color: #f8f9fa; }
         .container { width: 90%; margin: 40px auto; }
         h1 { text-align: center; color: #333; margin-bottom: 30px; }
@@ -66,7 +65,7 @@
             border-radius: 4px;
             font-size: 0.9em; 
             border: none;
-            cursor: pointer; /* Adicionado cursor */
+            cursor: pointer;
             transition: background-color 0.2s;
         }
 
@@ -78,7 +77,6 @@
             padding: 5px;
             text-align: center;
         }
-        /* Novo estilo para exibir mensagens */
         #message-area {
             color: green;
             text-align: center;
@@ -102,7 +100,6 @@
             </p>
         </c:when>
 
-        <%-- Caso 2: Carrinho tem itens --%>
         <c:otherwise>
             <table id="cart-table">
                 <thead>
@@ -115,7 +112,6 @@
                     </tr>
                 </thead>
                 <tbody id="cart-body">
-                    <%-- Loop para exibir cada item no carrinho --%>
                     <c:forEach var="item" items="${carrinho}">
                         <tr data-id="${item.produto.idProduto}">
                             <td>
@@ -128,7 +124,6 @@
                                 </span>
                             </td>
                             <td>
-                                <%-- CAMPO DE QUANTIDADE EDITÁVEL --%>
                                 <input type="number" 
                                        value="${item.quantidade}" 
                                        min="1" 
@@ -138,7 +133,6 @@
                             </td>
                             <td>
                                 <span class="subtotal-display">
-                                    <%-- O getSubtotal() da classe ItemCarrinho é chamado aqui --%>
                                     <fmt:formatNumber value="${item.subtotal}" type="currency" currencySymbol="R$" maxFractionDigits="2"/>
                                 </span>
                             </td>
@@ -152,7 +146,6 @@
                     <tr>
                         <td colspan="3" style="text-align: right;">TOTAL GERAL:</td>
                         <td id="total-geral-display">
-                            <%-- Cálculo do total feito no Script, mas exibido aqui inicialmente --%>
                             <c:set var="totalGeral" value="${0}" />
                             <c:forEach var="item" items="${carrinho}">
                                 <c:set var="totalGeral" value="${totalGeral + item.subtotal}" />
@@ -175,9 +168,7 @@
 <script>
     const CONTEXT_PATH = "${contextPath}";
     
-    /**
-     * Formata um número como moeda brasileira (R$ X.XXX,XX).
-     */
+
     function formatCurrency(value) {
         return new Intl.NumberFormat('pt-BR', {
             style: 'currency',
@@ -185,26 +176,17 @@
             minimumFractionDigits: 2
         }).format(value);
     }
-    
-    /**
-     * Calcula e exibe o Total Geral do carrinho.
-     */
+
     function calculateTotal() {
         let total = 0;
-        // Seleciona todos os elementos que exibem o subtotal
         const subtotals = document.querySelectorAll('.subtotal-display');
         
         subtotals.forEach(span => {
-            // Remove a formatação R$ e usa a classe Intl.NumberFormat para parsear
-            // Nota: Esta abordagem é mais simples do que tentar parsear a string formatada
-            // Vamos depender de recalcular o subtotal a partir do input de quantidade
-            
-            // Uma forma mais simples: recalcular o total a partir dos inputs e preços unitários
+
             const rows = document.querySelectorAll('#cart-body tr');
             
             rows.forEach(row => {
                 const quantity = parseFloat(row.querySelector('.quantity-input').value);
-                // Assume que o preço está no atributo data-price
                 const price = parseFloat(row.querySelector('.unit-price').dataset.price);
                 total += quantity * price;
             });
@@ -212,7 +194,6 @@
         
         document.getElementById('total-geral-display').textContent = formatCurrency(total);
 
-        // Se o total for zero, exibe a mensagem de carrinho vazio
         if (total === 0) {
              const cartTable = document.getElementById('cart-table');
              const emptyMessage = document.getElementById('empty-cart-message');
@@ -222,32 +203,26 @@
         }
     }
     
-    /**
-     * Função AJAX para enviar a nova quantidade para o Servlet.
-     */
+
     function updateCartItem(inputElement) {
         const idProduto = inputElement.dataset.idproduto;
         let novaQuantidade = parseInt(inputElement.value);
-        const row = inputElement.closest('tr'); // Pega a linha da tabela
+        const row = inputElement.closest('tr');
         const priceElement = row.querySelector('.unit-price');
         const price = parseFloat(priceElement.dataset.price);
         const messageArea = document.getElementById('message-area');
 
-        // Garante que a quantidade mínima é 1 para o input, mas permite 0 para remoção no código
         if (novaQuantidade < 0) {
-             novaQuantidade = 0; // Se o usuário digitar negativo, forçamos 0 para acionar a remoção
+             novaQuantidade = 0;
         }
 
-        // 1. Prepara os dados para envio
         const data = new URLSearchParams();
         data.append('acao', 'atualizar');
         data.append('idProduto', idProduto);
         data.append('quantidade', novaQuantidade);
         
-        // Exibe mensagem de carregamento
         messageArea.textContent = "Atualizando carrinho...";
 
-        // 2. Envia a requisição AJAX (fetch)
         fetch(CONTEXT_PATH + '/carrinho', {
             method: 'POST',
             body: data,
@@ -264,24 +239,19 @@
         .then(data => {
             if (data.status === 'ok') {
                 
-                // 3. ATUALIZA O FRONTEND
                 if (novaQuantidade === 0) {
-                    // Se a quantidade é zero, remove a linha da tabela
                     row.remove();
                     messageArea.textContent = "Item removido com sucesso.";
                 } else {
-                    // Calcula e atualiza o subtotal
                     const subtotal = novaQuantidade * price;
                     row.querySelector('.subtotal-display').textContent = formatCurrency(subtotal);
                     
                     messageArea.textContent = "Quantidade atualizada.";
                 }
                 
-                // 4. Recalcula o total
                 calculateTotal();
 
             } else {
-                // Trata erro retornado pelo Servlet
                 messageArea.textContent = "Erro: " + data.mensagem;
                 console.error('Erro do Servlet:', data.mensagem);
             }
@@ -289,12 +259,10 @@
         .catch(error => {
             messageArea.textContent = "Erro ao se comunicar com o servidor.";
             console.error('AJAX Error:', error);
-            // Reverte o valor do input para evitar confusão se houver falha
-            // Não implementado aqui para simplicidade, mas seria uma boa prática.
+
         });
     }
 
-    // Inicializa o cálculo total ao carregar a página
     document.addEventListener('DOMContentLoaded', calculateTotal);
     
 </script>

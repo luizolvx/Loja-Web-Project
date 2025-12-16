@@ -1,7 +1,6 @@
-// src/main/java/com/lojaroupa/model/Cliente.java
 package br.com.lojaroupa.model;
 
-import java.time.LocalDate; // Importa para o tipo LocalDate
+import java.time.LocalDate;
 
 public class Cliente {
     private int idCliente;
@@ -11,12 +10,11 @@ public class Cliente {
     private String telefone;
     private String endereco;
     private String cep;
-    private LocalDate dataCadastro; // Exemplo: data de cadastro do cliente
-    private String senha; // Adicionei o campo senha aqui
+    private LocalDate dataCadastro;
+    private String senha;
 
     public Cliente() {}
 
-    // Construtor original (sem senha, dataCadastro padrão)
     public Cliente(int idCliente, String nome, String cpf, String email, String telefone, String endereco, String cep) {
         this.idCliente = idCliente;
         this.nome = nome;
@@ -25,11 +23,10 @@ public class Cliente {
         this.telefone = telefone;
         this.endereco = endereco;
         this.cep = cep;
-        this.dataCadastro = LocalDate.now(); // Define a data de cadastro como a data atual
-        this.senha = null; // Inicializa a senha como null ou vazia
+        this.dataCadastro = LocalDate.now();
+        this.senha = null;
     }
 
-    // Construtor completo incluindo dataCadastro e senha (útil para recuperar do BD e para criar com senha)
     public Cliente(int idCliente, String nome, String cpf, String email, String telefone, String endereco, String cep, LocalDate dataCadastro, String senha) {
         this.idCliente = idCliente;
         this.nome = nome;
@@ -42,7 +39,6 @@ public class Cliente {
         this.senha = senha;
     }
 
-    // Getters e Setters para TODOS os campos
     public int getIdCliente() { return idCliente; }
     public void setIdCliente(int idCliente) { this.idCliente = idCliente; }
 
@@ -67,7 +63,6 @@ public class Cliente {
     public LocalDate getDataCadastro() { return dataCadastro; }
     public void setDataCadastro(LocalDate dataCadastro) { this.dataCadastro = dataCadastro; }
 
-    // Getter e Setter para o novo campo senha
     public String getSenha() { return senha; }
     public void setSenha(String senha) { this.senha = senha; }
 

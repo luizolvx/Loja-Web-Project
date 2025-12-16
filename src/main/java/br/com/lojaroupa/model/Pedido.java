@@ -14,18 +14,15 @@ public class Pedido {
     private String statusPedido;
     private BigDecimal valorTotal;
 
-    // NOVOS CAMPOS ESSENCIAIS PARA O CHECKOUT:
     private String entregaEndereco; 
     private List<ItemCarrinho> itens; 
     
-    // NOVOS CAMPOS PARA PREENCHER COLUNAS INDIVIDUAIS DO DB
     private int tipoFrete;
     private String entregaCEP;
     private String entregaTelefone;
 
     public Pedido() {}
 
-    // Construtor completo (ATUALIZADO com os novos campos)
     public Pedido(int idPedido, int idCliente, Integer idFuncionario, LocalDateTime dataPedido,
                     String statusPedido, BigDecimal valorTotal, String entregaEndereco, List<ItemCarrinho> itens,
                     int tipoFrete, String entregaCEP, String entregaTelefone) {
@@ -43,7 +40,7 @@ public class Pedido {
         this.entregaTelefone = entregaTelefone;
     }
 
-    // --- GETTERS E SETTERS ORIGINAIS ---
+
     public int getIdPedido() { return idPedido; }
     public void setIdPedido(int idPedido) { this.idPedido = idPedido; }
 
@@ -62,7 +59,7 @@ public class Pedido {
     public BigDecimal getValorTotal() { return valorTotal; }
     public void setValorTotal(BigDecimal valorTotal) { this.valorTotal = valorTotal; }
     
-    // --- GETTERS E SETTERS DO ENDEREÇO E ITENS ---
+
     
     public String getEntregaEndereco() { return entregaEndereco; }
     public void setEntregaEndereco(String entregaEndereco) { this.entregaEndereco = entregaEndereco; }
@@ -70,7 +67,6 @@ public class Pedido {
     public List<ItemCarrinho> getItens() { return itens; }
     public void setItens(List<ItemCarrinho> itens) { this.itens = itens; }
 
-    // --- NOVOS GETTERS E SETTERS PARA O DB ---
     
     public int getTipoFrete() { return tipoFrete; }
     public void setTipoFrete(int tipoFrete) { this.tipoFrete = tipoFrete; }

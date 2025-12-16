@@ -2,10 +2,10 @@ package br.com.lojaroupa.model;
 
 public class Funcionario {
     private int idFuncionario;
-    private String email; // No banco é 'email', no antigo era 'login'
+    private String email;
     private String senha;
     private int idNivelUsuario;
-    private String nome; // No banco é 'nome', no antigo era 'nomeCompleto'
+    private String nome;
     private String cpf;
     private String endereco;
     private String cep;
@@ -14,7 +14,6 @@ public class Funcionario {
 
     public Funcionario() {}
 
-    // Getters e Setters
     public int getIdFuncionario() { return idFuncionario; }
     public void setIdFuncionario(int idFuncionario) { this.idFuncionario = idFuncionario; }
     public String getEmail() { return email; }

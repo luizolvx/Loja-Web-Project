@@ -11,19 +11,18 @@ public class Produto {
     private String descricao;
     private String unidadeMedida;
     private String cor;
-    private String tamanho; // VARCHAR no banco
-    private BigDecimal preco; // Nome da coluna correto no banco
+    private String tamanho;
+    private BigDecimal preco;
     private int estoqueMinimo;
     private String ativo;
     
-    // NOVO ATRIBUTO: Caminho da Imagem
     private String caminhoImagem; 
 
     public Produto() {}
 
     public Produto(int idProduto, String nome, String marca, String modelo, int idCategoria, String descricao,
                    String unidadeMedida, String cor, String tamanho, BigDecimal preco, int estoqueMinimo, String ativo,
-                   String caminhoImagem) { // NOVO PARÂMETRO NO CONSTRUTOR
+                   String caminhoImagem) { 
         this.idProduto = idProduto;
         this.nome = nome;
         this.marca = marca;
@@ -36,7 +35,7 @@ public class Produto {
         this.preco = preco;
         this.estoqueMinimo = estoqueMinimo;
         this.ativo = ativo;
-        this.caminhoImagem = caminhoImagem; // Inicializa o novo atributo
+        this.caminhoImagem = caminhoImagem;
     }
 
     public int getIdProduto() { return idProduto; }
@@ -75,7 +74,6 @@ public class Produto {
     public String getAtivo() { return ativo; }
     public void setAtivo(String ativo) { this.ativo = ativo; }
     
-    // NOVO: Getters e Setters para o caminho da imagem
     public String getCaminhoImagem() {
         return caminhoImagem;
     }
@@ -83,7 +81,6 @@ public class Produto {
     public void setCaminhoImagem(String caminhoImagem) {
         this.caminhoImagem = caminhoImagem;
     } 
-    // FIM dos novos métodos
 
     @Override
     public String toString() {

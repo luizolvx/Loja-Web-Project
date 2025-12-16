@@ -1,12 +1,11 @@
-// src/main/java/com/lojaroupa/model/ItemPedido.java
 package br.com.lojaroupa.model;
 
 import java.math.BigDecimal;
 
 public class ItemPedido {
     private int idItemPedido;
-    private int idPedido;  // FK para Pedido
-    private int idProduto; // FK para Produto
+    private int idPedido;
+    private int idProduto;
     private int quantidade;
     private BigDecimal precoUnitario;
     private BigDecimal subtotal;
@@ -22,7 +21,6 @@ public class ItemPedido {
         this.subtotal = subtotal;
     }
 
-    // Getters e Setters
     public int getIdItemPedido() { return idItemPedido; }
     public void setIdItemPedido(int idItemPedido) { this.idItemPedido = idItemPedido; }
     public int getIdPedido() { return idPedido; }

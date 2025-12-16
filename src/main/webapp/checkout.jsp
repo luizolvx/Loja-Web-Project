@@ -10,14 +10,12 @@
         .checkout-container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-        /* Ajuste para que inputs e selects ocupem a largura total */
         .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
         .btn-submit { background-color: #28a745; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
         .btn-submit:hover { background-color: #218838; }
-        /* Adicionando layout para campos lado a lado */
         .form-row { display: flex; gap: 15px; }
         .form-row .form-group { flex: 1; }
-        .form-row .form-group.w-33 { flex: 0 0 32%; } /* Para campos menores como Número e CEP */
+        .form-row .form-group.w-33 { flex: 0 0 32%; }
     </style>
 </head>
 <body>

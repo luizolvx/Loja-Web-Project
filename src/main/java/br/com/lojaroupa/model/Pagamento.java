@@ -1,4 +1,3 @@
-// src/main/java/com/lojaroupa/model/Pagamento.java
 package br.com.lojaroupa.model;
 
 import java.math.BigDecimal;
@@ -6,11 +5,11 @@ import java.time.LocalDateTime;
 
 public class Pagamento {
     private int idPagamento;
-    private int idPedido; // FK para Pedido
-    private String tipoPagamento; // Ex: "Cartão", "Pix", "Boleto"
+    private int idPedido;
+    private String tipoPagamento;
     private BigDecimal valorPago;
     private LocalDateTime dataPagamento;
-    private String status; // Ex: "Aprovado", "Pendente", "Rejeitado"
+    private String status;
 
     public Pagamento() {}
 
@@ -23,7 +22,6 @@ public class Pagamento {
         this.status = status;
     }
 
-    // Getters e Setters
     public int getIdPagamento() { return idPagamento; }
     public void setIdPagamento(int idPagamento) { this.idPagamento = idPagamento; }
     public int getIdPedido() { return idPedido; }

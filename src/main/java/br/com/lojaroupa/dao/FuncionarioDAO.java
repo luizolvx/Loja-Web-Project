@@ -12,7 +12,6 @@ import br.com.lojaroupa.util.ConnectionFactory;
 
 public class FuncionarioDAO {
 
-    //  MÉTODO ESPECIAL PARA O LOGIN (Adicionei este)
     public Integer autenticar(String email, String senha) {
         String sql = "SELECT idFuncionario FROM funcionarios WHERE email = ? AND senha = ?";
         Connection conn = null;
@@ -38,16 +37,14 @@ public class FuncionarioDAO {
         return null;
     }
 
-    // SEU MÉTODO ANTIGO ADAPTADO (Inserir)
     public void inserir(Funcionario funcionario) {
-        // Ajustei os nomes das colunas para bater com seu banco atual
         String sql = "INSERT INTO funcionarios (email, senha, idNivelUsuario, nome, cpf, endereco, cep, telefone, ativo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
         Connection conn = null;
         PreparedStatement stmt = null;
 
         try {
-            conn = new ConnectionFactory().getConnection(); // <--- Mudança aqui
+            conn = new ConnectionFactory().getConnection();
             stmt = conn.prepareStatement(sql);
             
             stmt.setString(1, funcionario.getEmail());
@@ -70,7 +67,7 @@ public class FuncionarioDAO {
         }
     }
 
-    // LISTAR TODOS ADAPTADO
+
     public List<Funcionario> listarTodos() {
         List<Funcionario> funcionarios = new ArrayList<>();
         String sql = "SELECT * FROM funcionarios ORDER BY nome";
@@ -107,7 +104,6 @@ public class FuncionarioDAO {
         return funcionarios;
     }
     
-    // Método auxiliar para fechar tudo limpo
     private void fecharConexao(Connection conn, PreparedStatement stmt, ResultSet rs) {
         try {
             if (rs != null) rs.close();
@@ -117,7 +113,6 @@ public class FuncionarioDAO {
             e.printStackTrace();
         }
     }
- // NOVO MÉTODO PARA BUSCAR O OBJETO COMPLETO DO FUNCIONÁRIO
     public Funcionario buscarPorEmailESenha(String email, String senha) {
         String sql = "SELECT * FROM funcionarios WHERE email = ? AND senha = ?";
         Connection conn = null;
@@ -149,7 +144,7 @@ public class FuncionarioDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
-            fecharConexao(conn, stmt, rs); // Reutiliza seu método auxiliar
+            fecharConexao(conn, stmt, rs);
         }
         return f;
     }

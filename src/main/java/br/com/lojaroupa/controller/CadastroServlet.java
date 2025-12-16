@@ -25,11 +25,9 @@ public class CadastroServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
         
-        // Parâmetros que virão da requisição AJAX:
-        String campo = request.getParameter("campo"); // 'cpf' ou 'email'
-        String valor = request.getParameter("valor"); // O valor digitado
+        String campo = request.getParameter("campo");
+        String valor = request.getParameter("valor");
 
-        // Se a requisição veio com parâmetros de validação
         if (campo != null && valor != null) {
             
             // Configura a resposta como JSON
@@ -41,37 +39,30 @@ public class CadastroServlet extends HttpServlet {
             boolean existe = false;
 
             try {
-                // 1. Limpa o valor (especialmente o CPF) antes de verificar no BD
+                // 1. Limpa o valor antes de verificar no BD
                 String valorLimpo = valor.replaceAll("[^0-9a-zA-Z@.]", "");
                 
                 // 2. Chama o DAO para verificar a existência
-                // O método existeCliente já lida com 'cpf' ou 'email'
                 if (!valorLimpo.isEmpty()) {
                     existe = clienteDAO.existeCliente(campo, valorLimpo);
                 }
 
                 // 3. Retorna o JSON de resposta
-                // Retorna 'true' se o valor JÁ EXISTE no BD (indicando erro)
                 out.print("{\"existe\": " + existe + "}"); 
 
             } catch (Exception e) {
-                // Em caso de erro interno, melhor retornar que não existe (ou um erro genérico)
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 out.print("{\"existe\": true, \"erro\": \"Erro interno no servidor.\"}"); 
                 e.printStackTrace();
             } finally {
                 out.flush();
             }
-            return; // Interrompe o método GET aqui.
+            return;
         }
         
-        // Se o GET não tiver parâmetros de validação, apenas exibe o formulário (padrão)
         request.getRequestDispatcher("/cadastro.jsp").forward(request, response);
     }
     
-    // ===============================================
-    // POST: USADO PARA SUBMISSÃO E SALVAMENTO FINAL
-    // ===============================================
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
@@ -87,10 +78,9 @@ public class CadastroServlet extends HttpServlet {
         // Inicializa o DAO para uso
         ClienteDAO clienteDAO = new ClienteDAO();
         
-        // Mensagem de erro padrão
         String erro = null;
         
-        // 2. Validação Básica dos Dados
+        // 2. Validação Dados
         if (nome == null || nome.trim().isEmpty() ||
             email == null || email.trim().isEmpty() ||
             senha == null || senha.trim().isEmpty() ||
@@ -107,21 +97,17 @@ public class CadastroServlet extends HttpServlet {
             erro = "A senha deve ter no mínimo 6 caracteres.";
         }
         
-        // 3. Validação de Duplicidade (Revalidação no Servidor)
+        // 3. Validação no Servidor
         if (erro == null) {
             try {
-                // Remove formatação para pesquisa no BD
                 String cpfLimpo = cpf.replaceAll("[^0-9]", ""); 
-
-                // ATENÇÃO: Essa lógica de validação é crítica. Mesmo com AJAX no front, 
-                // SEMPRE devemos revalidar no POST.
+                
                 if (clienteDAO.existeCliente("cpf", cpfLimpo)) {
                     erro = "Este CPF já está cadastrado no sistema.";
                 } else if (clienteDAO.existeCliente("email", email)) {
                     erro = "Este E-mail já está cadastrado no sistema.";
                 }
-                
-                // Atualiza o CPF com a versão limpa
+               
                 cpf = cpfLimpo; 
 
             } catch (RuntimeException e) {
@@ -133,7 +119,6 @@ public class CadastroServlet extends HttpServlet {
         // 4. Se houver erro, retorna ao formulário
         if (erro != null) {
             request.setAttribute("erro", erro);
-            // Preserva os dados digitados (exceto a senha)
             request.setAttribute("nome", nome);
             request.setAttribute("email", email);
             request.setAttribute("telefone", telefone);
@@ -149,11 +134,9 @@ public class CadastroServlet extends HttpServlet {
             novoCliente.setEmail(email);
             novoCliente.setCpf(cpf);
             novoCliente.setTelefone(telefone);
-            novoCliente.setSenha(senha); // Lembre-se: Usar Hash em produção!
+            novoCliente.setSenha(senha);
             novoCliente.setDataCadastro(LocalDate.now()); 
             
-            // Campos que não vieram do formulário de cadastro, mas são necessários no modelo:
-            // Você deve garantir que esses campos não sejam nulos ou que o DAO os aceite.
             novoCliente.setCep("");      
             novoCliente.setEndereco("");
             

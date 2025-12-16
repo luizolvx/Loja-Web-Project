@@ -36,7 +36,6 @@
     </div>
 
     <script>
-        // FASE 1: Envia Login e Senha
         function fazerLogin() {
             let email = document.getElementById("email").value;
             let senha = document.getElementById("senha").value;
@@ -53,9 +52,7 @@
             .then(response => response.json())
             .then(data => {
                 if(data.status === 'ok') {
-                    // *** REMOVEMOS O BYPASS E RESTAURAMOS O 2FA FRONTE-END ***
                     
-                    // CÓDIGO ORIGINAL (MOSTRAR 2FA) RESTAURADO:
                     document.getElementById("etapa1").classList.add("hidden");
                     document.getElementById("etapa2").classList.remove("hidden");
                     msg.innerText = "";
@@ -69,7 +66,6 @@
             .catch(err => console.error(err));
         }
 
-        // FASE 2: Envia Código 2FA
         function validar2FA() {
             let codigo = document.getElementById("codigo").value;
             let msg = document.getElementById("mensagem");
@@ -84,7 +80,6 @@
             .then(response => response.json())
             .then(data => {
                 if(data.status === 'ok') {
-                    // Redireciona para a vitrine se der certo
                     window.location.href = "${pageContext.request.contextPath}/home";
                 } else {
                     msg.innerText = data.mensagem;

@@ -1,5 +1,4 @@
-// Conteúdo COMPLETO do Categoria.java
-package br.com.lojaroupa.model; // <<< Deve ser este pacote
+package br.com.lojaroupa.model;
 
 public class Categoria {
     private int idCategoria;

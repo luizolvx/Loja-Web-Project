@@ -44,14 +44,12 @@
             box-sizing: border-box;
             font-size: 1em;
         }
-        /* Estilo para erro AJAX */
         .error-message {
             color: red;
             font-size: 0.85em;
             margin-top: 5px;
-            display: none; /* Escondido por padrão */
+            display: none;
         }
-        /* Altera a borda do input em caso de erro */
         .input-error {
             border-color: red !important;
         }
@@ -85,7 +83,6 @@
             text-decoration: underline;
         }
         
-        /* Layout para campos lado a lado (mantido) */
         .form-row {
             display: flex;
             gap: 15px;
@@ -161,35 +158,26 @@
 
 <script>
     const CONTEXT_PATH = "${pageContext.request.contextPath}";
-    // Variável global para rastrear se o formulário está válido.
-    // true = campo OK; false = campo duplicado/inválido.
+
     let isCpfValid = true;
     let isEmailValid = true;
 
-    /**
-     * Função AJAX para verificar se o CPF ou E-mail já existe no banco de dados.
-     * @param {HTMLElement} inputElement O campo de input que disparou o evento (this).
-     * @param {string} campo O nome da coluna a ser validada ('cpf' ou 'email').
-     */
+
     function validarDuplicidade(inputElement, campo) {
         const valor = inputElement.value.trim();
         const errorElement = document.getElementById(campo + '-error');
         
-        // 1. Limpeza e validação básica do valor
         if (valor.length === 0) {
             errorElement.style.display = 'none';
             inputElement.classList.remove('input-error');
-            // Reseta o status global
             if (campo === 'cpf') isCpfValid = true;
             if (campo === 'email') isEmailValid = true;
             return;
         }
 
-        // 2. Monta a URL para a requisição GET no Servlet de Cadastro
-        // /cadastro?campo=cpf&valor=12345678900
+
         const url = `${CONTEXT_PATH}/cadastro?campo=${campo}&valor=${valor}`;
 
-        // 3. Requisição AJAX usando Fetch
         fetch(url, {
             method: 'GET'
         })
@@ -200,34 +188,27 @@
             throw new Error('Erro na comunicação com o servidor');
         })
         .then(data => {
-            // A resposta é um JSON: {"existe": true} ou {"existe": false}
             const existe = data.existe;
             
             if (existe) {
-                // Se existe, mostra o erro e marca o input
                 errorElement.style.display = 'block';
                 inputElement.classList.add('input-error');
                 
-                // Marca o status global como inválido
                 if (campo === 'cpf') isCpfValid = false;
                 if (campo === 'email') isEmailValid = false;
                 
             } else {
-                // Se não existe, esconde o erro
                 errorElement.style.display = 'none';
                 inputElement.classList.remove('input-error');
                 
-                // Marca o status global como válido
                 if (campo === 'cpf') isCpfValid = true;
                 if (campo === 'email') isEmailValid = true;
             }
             
-            // 4. Atualiza o estado do botão de submissão
             toggleSubmitButton();
         })
         .catch(error => {
             console.error('Erro AJAX de validação:', error);
-            // Em caso de erro de rede/servidor, é melhor não bloquear o usuário.
             errorElement.textContent = "Erro de validação. Tente novamente.";
             errorElement.style.display = 'block';
             
@@ -237,12 +218,9 @@
         });
     }
     
-    /**
-     * Habilita ou desabilita o botão de submissão com base nas validações AJAX.
-     */
+
     function toggleSubmitButton() {
         const btn = document.getElementById('btn-submit');
-        // O botão só fica habilitado se AMBOS os campos (CPF e Email) forem válidos
         if (isCpfValid && isEmailValid) {
             btn.disabled = false;
             btn.style.opacity = 1;
@@ -254,7 +232,6 @@
         }
     }
     
-    // Inicializa o estado do botão ao carregar a página
     document.addEventListener('DOMContentLoaded', toggleSubmitButton);
 
 </script>

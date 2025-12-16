@@ -1,4 +1,3 @@
-// src/main/java/com/lojaroupa/model/NivelUsuario.java
 package br.com.lojaroupa.model;
 
 public class NivelUsuario {
@@ -12,7 +11,6 @@ public class NivelUsuario {
         this.descricao = descricao;
     }
 
-    // Getters e Setters
     public int getIdNivelUsuario() { return idNivelUsuario; }
     public void setIdNivelUsuario(int idNivelUsuario) { this.idNivelUsuario = idNivelUsuario; }
     public String getDescricao() { return descricao; }

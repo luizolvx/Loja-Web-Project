@@ -12,20 +12,17 @@ import jakarta.mail.internet.MimeMessage;
 
 public class EmailService {
 
-    // PREENCHA COM SEUS DADOS DO MAILTRAP AQUI
     private final String username = "4be84ef9a08db4";
     private final String password = "e802fb4643dd22";
 
     public void enviarEmail(String destinatario, String assunto, String mensagemTexto) {
         
-        // 1. Configurações do servidor SMTP (Mailtrap)
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.host", "sandbox.smtp.mailtrap.io"); // Host do Mailtrap
-        props.put("mail.smtp.port", "2525"); // Porta padrão do Mailtrap
+        props.put("mail.smtp.host", "sandbox.smtp.mailtrap.io");
+        props.put("mail.smtp.port", "2525");
 
-        // 2. Cria a sessão com autenticação
         Session session = Session.getInstance(props, new Authenticator() {
             @Override
             protected PasswordAuthentication getPasswordAuthentication() {
@@ -34,14 +31,14 @@ public class EmailService {
         });
 
         try {
-            // 3. Monta o e-mail
+            //Monta o e-mail
             Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("sistema@lojaroupa.com")); // Quem envia
-            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(destinatario)); // Quem recebe
-            message.setSubject(assunto); // Assunto
-            message.setText(mensagemTexto); // Corpo do e-mail
+            message.setFrom(new InternetAddress("sistema@lojaroupa.com"));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(destinatario));
+            message.setSubject(assunto);
+            message.setText(mensagemTexto);
 
-            // 4. Envia!
+            //Envia
             Transport.send(message);
             System.out.println("📧 E-mail enviado com sucesso via Mailtrap!");
 
@@ -51,7 +48,6 @@ public class EmailService {
         }
     }
     
-    // Teste Rápido (Main)
     public static void main(String[] args) {
         EmailService service = new EmailService();
         service.enviarEmail("admin@teste.com", "Teste Java", "Se chegou aqui, o Mailtrap funcionou!");

@@ -1,4 +1,3 @@
-// src/main/java/com/lojaroupa/model/Estoque.java
 package br.com.lojaroupa.model;
 
 import java.math.BigDecimal;
@@ -6,13 +5,13 @@ import java.time.LocalDate;
 
 public class Estoque {
     private int idEstoque;
-    private int idProduto; // FK para Produto
+    private int idProduto;
     private LocalDate dataMovimentacao;
     private int quantidade;
     private String notaFiscal;
     private BigDecimal precoCustoUnitario;
     private BigDecimal precoVendaUnitario;
-    private int tipoMovimentacao; // 0 = entrada, 1 = saída (ou usar ENUM/classe TipoMovimentacao)
+    private int tipoMovimentacao;
 
     public Estoque() {}
 
@@ -28,7 +27,6 @@ public class Estoque {
         this.tipoMovimentacao = tipoMovimentacao;
     }
 
-    // Getters e Setters
     public int getIdEstoque() { return idEstoque; }
     public void setIdEstoque(int idEstoque) { this.idEstoque = idEstoque; }
     public int getIdProduto() { return idProduto; }

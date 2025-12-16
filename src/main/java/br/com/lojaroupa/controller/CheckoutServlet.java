@@ -48,8 +48,7 @@ public class CheckoutServlet extends HttpServlet {
             return;
         }
 
-        // 1. CAPTURA DOS DADOS DETALHADOS DO FORMULÁRIO (JÁ ESTAVA CORRETO)
-        
+        //CAPTURA DOS DADOS DETALHADOS DO FORMULÁRIO
         String cep = request.getParameter("cep");
         String telefone = request.getParameter("telefone");
         String logradouro = request.getParameter("logradouro");
@@ -67,7 +66,7 @@ public class CheckoutServlet extends HttpServlet {
             tipoFrete = 0; 
         }
         
-        // Concatena todos os campos de endereço para a coluna 'entregaEndereco' (JÁ ESTAVA CORRETO)
+        // Concatena todos os campos de endereço para a coluna entregaEndereco
         StringBuilder sb = new StringBuilder();
         sb.append(logradouro).append(", ").append(numero);
         
@@ -81,38 +80,33 @@ public class CheckoutServlet extends HttpServlet {
         
         String enderecoCompleto = sb.toString(); 
 
-        // 2. ID DO CLIENTE (MANTIDO FIXO PARA TESTE)
         int idCliente = 1; 
 
-        // 3. CÁLCULO DO VALOR TOTAL
+        //CÁLCULO DO VALOR TOTAL
         BigDecimal totalPedidoBD = BigDecimal.ZERO;
         for (ItemCarrinho item : carrinho) {
             totalPedidoBD = totalPedidoBD.add(item.getSubtotal());
         }
         
-        // 4. Montar o Objeto Pedido (AGORA PREENCHENDO TODOS OS NOVOS CAMPOS!)
+        //Pedido
         
         Pedido pedido = new Pedido();
         pedido.setIdCliente(idCliente);
         
-        // Mapeando a string completa para o campo 'entregaEndereco'
+        //string completa para o campo 'entregaEndereco'
         pedido.setEntregaEndereco(enderecoCompleto); 
-        
-        // ***** LINHAS CHAVE QUE ESTAVAM FALTANDO / COMENTADAS *****
         pedido.setTipoFrete(tipoFrete); 
         pedido.setEntregaCEP(cep);
         pedido.setEntregaTelefone(telefone);
-        // **********************************************************
-
         pedido.setValorTotal(totalPedidoBD);
         pedido.setItens(carrinho); 
         
-        // 5. Salvar no Banco de Dados (DAO)
+        //Salvar no Banco de Dados
         PedidoDAO pedidoDAO = new PedidoDAO();
         try {
             pedido = pedidoDAO.salvarPedido(pedido);
             
-            // 6. Finalização e Redirecionamento
+            //Finalização e Redirecionamento
             session.removeAttribute("carrinho");
             
             request.setAttribute("pedidoId", pedido.getIdPedido());
